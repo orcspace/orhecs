@@ -1,0 +1,811 @@
+.studio {
+  font: 14px/1.6 var(--sans);
+  color: var(--text-1);
+  overflow-wrap: anywhere;
+}
+body:has(.studio) {
+  background:
+    radial-gradient(ellipse at 55% 0, #112747, transparent 65%), #040914;
+  min-height: 100vh;
+}
+.studio header,
+.studio h3,
+.studio footer,
+.studio button:not(:where(.toolRuns *)),
+.studio form,
+.studio label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.studio header {
+  height: 82px;
+  font: 600 19px var(--display);
+}
+.studio header button,
+.studio h3 button,
+.studio h3 small,
+.studio footer .primary {
+  margin-left: auto;
+}
+.studio svg:not(:where(.toolRuns *)),
+.studio b,
+.studio .running,
+.studio .review {
+  color: var(--cyan);
+}
+.studio section {
+  padding: 22px;
+  background: var(--panel-bg);
+  box-shadow: var(--shadow-panel);
+  border: 1px solid var(--panel-border-soft);
+  border-radius: 18px;
+  margin-bottom: 18px;
+}
+.studio .composer {
+  border-color: var(--panel-border);
+}
+.studio h3 {
+  margin: 0 0 16px;
+  font-size: 17px;
+  flex-wrap: wrap;
+}
+.studio article {
+  padding: 14px 0;
+  border-top: 1px solid var(--panel-border-soft);
+}
+.studio label {
+  margin: 10px 0;
+  font: 12px var(--mono);
+}
+.studio .metrics {
+  justify-content: space-around;
+  border-block: 1px solid #193450;
+  margin: 14px 0;
+  padding: 10px 0;
+}
+.branches {
+  max-height: 360px;
+  overflow: auto;
+  padding-left: 16px;
+  margin-bottom: 12px;
+}
+.branches article {
+  border-left: 1px solid #315073;
+  position: relative;
+  padding-left: 20px;
+}
+.branches article:before {
+  position: absolute;
+  content: "";
+  top: 20px;
+  left: -6px;
+  border-radius: 50%;
+  width: 11px;
+  height: 11px;
+  background: #7290b2;
+}
+.branches [data-state="done"]:before {
+  background: var(--green);
+}
+.branches [data-state="failed"]:before {
+  background: var(--red);
+}
+.branches [data-state="running"]:before,
+.branches [data-state="review"]:before {
+  background: var(--cyan);
+  box-shadow: 0 0 12px var(--cyan);
+}
+
+.liveMap .controlbar {
+  color: var(--text-2);
+  font-size: 12px;
+}
+.liveMap .dashboard {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.liveMap .topology-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.liveMap .topology-canvas {
+  flex: 1;
+}
+.liveMap .node-hw,
+.liveMap .session-title,
+.liveMap .session-detail {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.studio dialog {
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: 0;
+  width: min(580px, 100vw);
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  padding: 0 20px 20px;
+  color: var(--text-1);
+  background: #071327;
+  border: none;
+  border-left: 1px solid var(--panel-border);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.studio dialog::backdrop {
+  background: #03091988;
+}
+.studio .drawerTitle {
+  position: sticky;
+  top: 0;
+  background: #071327;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+}
+.studio .drawerTitle h3 {
+  margin: 0;
+}
+.studio .composer details {
+  margin-bottom: 12px;
+}
+.studio .metrics {
+  display: flex;
+  color: var(--text-2);
+}
+.studio .metrics b {
+  display: block;
+}
+.studio .composer summary {
+  color: var(--cyan);
+}
+
+.liveMap .topology-panel {
+  max-height: none;
+}
+.liveMap .topology-canvas:not(.is-compact) .topo-col-center {
+  justify-content: space-between;
+}
+.liveMap .node-hw {
+  display: block;
+}
+@media (max-width: 650px) {
+  .liveMap .controlbar {
+    flex-wrap: wrap;
+  }
+  .studio dialog {
+    padding-inline: 12px;
+  }
+}
+
+.liveMap .directoryBar {
+  display: flex;
+  gap: 10px;
+  padding: 10px 18px;
+  flex-wrap: wrap;
+}
+.directoryBar select {
+  color: #d8edff;
+  min-width: 140px;
+  flex: 1;
+  border: 1px solid #264665;
+  border-radius: 7px;
+  font: 13px var(--mono);
+  padding: 8px;
+  background: #09162b;
+}
+.liveMap .dashboard {
+  flex: 0 1 auto;
+  width: 100%;
+  max-width: 1480px;
+  margin: 0 auto;
+}
+.liveMap .topology-panel {
+  flex: none;
+}
+.liveMap .topology-canvas {
+  flex: none;
+  padding: 32px 14px;
+  align-items: center;
+  min-height: 310px;
+}
+.liveMap .topology-canvas:not(.is-compact) {
+  grid-template-columns: minmax(250px, 310px) minmax(0, 1fr) minmax(
+      250px,
+      310px
+    );
+}
+.liveMap .topo-col-center {
+  padding: 0;
+}
+.liveMap .topology-canvas .node-card {
+  flex: none;
+  height: auto;
+  min-height: 0;
+  gap: 9px;
+  padding: 14px;
+}
+.liveMap .node-name {
+  font-size: 14px;
+  color: var(--text-1);
+}
+.liveMap .node-foot {
+  margin-top: 0;
+  font-size: 11px;
+}
+.agentPath {
+  font: 12px var(--mono);
+  color: #b2c9ed;
+  overflow-wrap: anywhere;
+}
+.agentGoal {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #e5f3ff;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+}
+.liveMap .snowman-big {
+  bottom: -25px;
+  right: 2%;
+}
+.liveMap .snowman-small {
+  bottom: -25px;
+  right: 10%;
+}
+.liveMap .orch-route-target {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.liveMap .orch-routes:empty {
+  display: none;
+}
+.liveMap .activityLine {
+  font: 12px var(--mono);
+  color: #afd1ed;
+  border: 1px solid #244260;
+  border-radius: 9px;
+  background: #0b1931;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 14px;
+  cursor: pointer;
+}
+.studio .mode,
+.studio .mentions,
+.studio .photos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+.studio .photos img {
+  height: 58px;
+  max-width: 110px;
+  object-fit: contain;
+}
+.studio .mode [aria-pressed="true"] {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+.studio .mentions button {
+  padding: 4px 9px;
+  color: var(--cyan);
+}
+.studio .upload {
+  color: var(--cyan);
+  cursor: pointer;
+}
+.studio dialog section > button {
+  margin: 12px 0;
+}
+.liveMap .is-compact .node-card {
+  order: 2;
+}
+@media (max-width: 640px) {
+  .liveMap .topology-canvas.is-compact {
+    grid-template-columns: 1fr;
+    padding: 12px 0;
+  }
+  .directoryBar select {
+    flex-basis: 80%;
+  }
+}
+
+.studio dialog {
+  width: min(620px, 100vw);
+  background:
+    radial-gradient(ellipse at 80% 0, #10274a, transparent 54%), #060f21;
+  scrollbar-color: #274165 transparent;
+}
+.studio .drawerTitle {
+  background: #08152bf5;
+  margin: 0 -20px 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid #20395c;
+  backdrop-filter: blur(12px);
+}
+.studio
+  :is(button, select, textarea, input:not([type="checkbox"])):not(.toolRuns *) {
+  min-width: 0;
+  color: #e0efff;
+  background: #102444;
+  border: 1px solid #2d5079;
+  border-radius: 10px;
+  padding: 10px 13px;
+  font: 600 13px var(--sans);
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+.studio input:not([type="checkbox"]),
+.studio select {
+  width: 100%;
+}
+.studio input[type="checkbox"] {
+  accent-color: var(--cyan);
+  flex-shrink: 0;
+}
+.studio button:not(:disabled),
+.studio summary,
+.studio label {
+  cursor: pointer;
+}
+.studio button:not(:disabled):not(:where(.toolRuns *)):hover,
+.studio .mode button[aria-pressed="true"] {
+  border-color: #51daff;
+  background: #14345a;
+  color: #75e4ff;
+}
+.studio .composer > form {
+  display: block;
+}
+.studio .composer details form {
+  display: flex;
+  margin: 12px 0;
+}
+.studio .composer textarea#message {
+  display: block;
+  background: #050f21;
+  width: 100%;
+  min-height: 128px;
+  resize: vertical;
+  padding: 15px;
+  font: 15px/1.6 var(--sans);
+  margin: 14px 0;
+}
+.studio :is(input, textarea, select):focus-visible {
+  outline: 2px solid #65dcff;
+  outline-offset: 2px;
+}
+.studio label:not(:where(.toolRuns *)),
+.studio p:not(:where(.toolRuns *)),
+.studio small:not(:where(.toolRuns *)),
+.studio footer:not(:where(.toolRuns *)) {
+  font: 13px/1.55 var(--sans);
+  color: #abc3df;
+  margin: 9px 0;
+}
+.studio .composer footer {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin: 12px 0 0;
+  border-top: 1px solid #203858;
+  padding-top: 14px;
+}
+.studio button.primary:not(:disabled) {
+  background: linear-gradient(115deg, #7eeaff, #4fbaff);
+  color: #011734;
+  border-color: #a1e5ff;
+  font-weight: 800;
+}
+.studio button.primary svg {
+  color: inherit;
+}
+.studio button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.studio .preferences {
+  background: #0f203a;
+  border: 1px solid #254466;
+  border-radius: 14px;
+  margin-bottom: 14px;
+  padding: 14px;
+}
+.preferences summary,
+.studio summary {
+  color: #8bddff;
+  font-weight: 600;
+}
+.studio .profileGrid {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  gap: 8px;
+}
+.studio .profileGrid label {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.studio .profileGrid :is(select, input) {
+  padding: 9px 6px;
+  font-size: 12px;
+}
+.studio pre:not(:where(.toolRuns *)),
+.studio .events {
+  font: 12px/1.65 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 260px;
+  overflow: auto;
+  color: #c2d8f3;
+}
+.studio [role="alert"],
+.studio .failed {
+  color: #ff91a1;
+}
+.studio .notice {
+  position: fixed;
+  bottom: 20px;
+  left: 16px;
+  background: #32162a;
+  padding: 12px;
+  border-radius: 10px;
+  z-index: 60;
+}
+.studio .done,
+.studio .ready {
+  color: #74efbb;
+}
+.studio small {
+  background: #152a48;
+  border-radius: 10px;
+  padding: 3px 8px;
+}
+.studio .toolRuns {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.studio .usage {
+  font: 11px var(--mono);
+}
+.studio section footer {
+  flex-wrap: wrap;
+}
+.studio .branches {
+  margin-top: 14px;
+}
+.studio .drawerTitle button {
+  padding: 7px;
+}
+.liveMap .directoryBar button:nth-of-type(1) {
+  color: #ffc7ed;
+  border-color: #8f558c;
+}
+@keyframes enterPanel {
+  from {
+    transform: translateX(35px);
+    opacity: 0;
+  }
+}
+@keyframes shimmerLight {
+  from {
+    background-position: 130% 0;
+  }
+  to {
+    background-position: -130% 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .studio dialog[open],
+  .liveMap .node-card {
+    animation: enterPanel 0.28s ease-out;
+  }
+  .liveMap .node-card.status-working,
+  .studio .branches [data-state="running"] {
+    background-image: linear-gradient(
+      110deg,
+      transparent 40%,
+      #51dcff18 50%,
+      transparent 60%
+    );
+    background-size: 220% 100%;
+    animation: shimmerLight 3s infinite linear;
+  }
+}
+@media (max-width: 590px) {
+  .studio .profileGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .profileGrid label:nth-child(2) {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .studio .drawerTitle {
+    margin-inline: -12px;
+    padding-inline: 12px;
+  }
+  .studio section {
+    padding: 13px;
+  }
+  .studio .mode button {
+    padding: 8px;
+  }
+  .studio .composer footer {
+    gap: 4px;
+  }
+}
+
+/* ─────────────────────────── Project groups & Root feed ─────────────────────────── */
+
+.projectGroup,
+.rootFeed {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px;
+  background: #091a32ce;
+  border: 1px solid #25456b;
+  border-radius: 17px;
+}
+
+.projectLabel {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  font: 12px/1.5 var(--mono);
+  color: #b8dafa;
+}
+
+.projectLabel b {
+  font: 600 13px/1.35 var(--sans);
+  color: #e8f4ff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.projectLabel span {
+  font: 11px/1.45 var(--mono);
+  color: #8fb3d8;
+  overflow-wrap: anywhere;
+}
+
+.rootFeed {
+  width: 100%;
+  text-align: left;
+  color: #dbedff;
+  cursor: pointer;
+  font: 13px var(--sans);
+}
+
+.rootFeed:hover {
+  border-color: #3f78b5;
+  background: #0d2544e6;
+}
+
+.rootFeed strong {
+  font: 650 12px var(--mono);
+  letter-spacing: 0.02em;
+  color: #8be4ff;
+}
+
+.rootFeed span {
+  min-width: 0;
+  border-top: 1px solid #223c59;
+  padding-top: 10px;
+  display: grid;
+  gap: 5px;
+}
+
+.rootFeed b {
+  font: 11px var(--mono);
+  color: #64d9ff;
+}
+
+.rootFeed em {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-style: normal;
+  overflow-wrap: anywhere;
+}
+
+.topology-canvas.is-compact :is(.rootFeed, .projectGroup) {
+  order: 2;
+}
+
+/* ─────────────────────────── Error state on topology ─────────────────────────── */
+
+.liveMap .node-card.status-error {
+  border-color: rgba(255, 107, 122, 0.62);
+  background:
+    radial-gradient(115% 85% at 0% 0%, rgba(255, 107, 122, 0.16), transparent 56%),
+    linear-gradient(180deg, rgba(38, 18, 38, 0.94) 0%, rgba(16, 12, 30, 0.97) 100%);
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.28),
+    0 0 22px rgba(255, 107, 122, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.liveMap .node-card.status-error:hover {
+  border-color: rgba(255, 107, 122, 0.9);
+  box-shadow:
+    0 16px 34px rgba(0, 0, 0, 0.4),
+    0 0 28px rgba(255, 107, 122, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.liveMap .node-card.status-error .node-dot {
+  background: var(--red);
+  box-shadow: 0 0 10px rgba(255, 107, 122, 0.9);
+  animation: none;
+}
+
+.liveMap .node-card .badge-error {
+  color: #ffb3bd;
+  background: rgba(255, 107, 122, 0.16);
+  border-color: rgba(255, 107, 122, 0.45);
+}
+
+.liveMap .node-card .badge-error::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 6px currentColor;
+}
+
+.liveMap .agentError {
+  font: 500 11px/1.45 var(--mono);
+  color: #ffb0bb;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.status-item.status-errors {
+  color: #ffb0bb;
+}
+
+.sdot-error {
+  background: var(--red);
+  box-shadow: 0 0 8px rgba(255, 107, 122, 0.8);
+}
+
+/* ─────────────────────────── Studio error & session rows ─────────────────────────── */
+
+.studio .agentErrorBox {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0 4px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 107, 122, 0.45);
+  border-radius: 12px;
+  background: rgba(255, 107, 122, 0.08);
+}
+
+.studio .agentErrorBox strong {
+  font: 700 12px var(--mono);
+  letter-spacing: 0.02em;
+  color: #ffb0bb;
+}
+
+.studio .agentErrorBox p {
+  margin: 0;
+  color: #ffd2d8;
+}
+
+.studio .agentErrorBox button {
+  margin: 0;
+  justify-self: start;
+}
+
+.studio article.sessionError {
+  border-left: 2px solid rgba(255, 107, 122, 0.65);
+  padding-left: 10px;
+}
+
+/* ─────────────────────────── Tool call cards in Studio ─────────────────────────── */
+
+.studio .toolRuns .ui-tcl,
+.studio .toolRuns .ui-tcl-group {
+  --ui-tcl-ink: #e8f3ff;
+  --ui-tcl-text: #a9c3e2;
+  --ui-tcl-muted: #7e9fc4;
+  --ui-tcl-bg: #0b1b35;
+  --ui-tcl-line: #24466e;
+  --ui-tcl-hover: rgba(90, 175, 255, 0.08);
+  --ui-tcl-tile: #102749;
+  --ui-tcl-code: #08162b;
+  --ui-tcl-ring: #0b1b35;
+  --ui-tcl-red: #ff9aa8;
+  --ui-tcl-red-bg: rgba(255, 107, 122, 0.1);
+  --ui-tcl-red-line: rgba(255, 107, 122, 0.32);
+  --ui-tcl-key: #9fdcff;
+  --ui-tcl-str: #7fe6c4;
+  --ui-tcl-num: #ffc178;
+  --ui-tcl-lit: #d9b6ff;
+  --ui-tcl-shine: rgba(190, 236, 255, 0.95);
+  --ui-tcl-focus: rgba(101, 220, 255, 0.85);
+  --ui-tcl-mono: var(--mono);
+  --ui-tcl-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  font-family: var(--sans);
+}
+
+.studio .toolRuns .ui-tcl {
+  box-shadow:
+    inset 0 0 0 1px var(--ui-tcl-line),
+    0 4px 14px rgba(0, 0, 0, 0.22);
+}
+
+.studio .toolRuns .ui-tcl__head:hover {
+  background: var(--ui-tcl-hover);
+}
+
+.studio .toolRuns .ui-tcl__copy:hover {
+  background: var(--ui-tcl-hover);
+  color: var(--ui-tcl-ink);
+}
+
+.studio .toolRuns .ui-tcl__more:hover {
+  color: var(--ui-tcl-ink);
+}
+
+.studio .toolRuns .ui-tcl__retry:hover {
+  background: var(--ui-tcl-hover);
+}
+
+/* ─────────────────────────── Motion ─────────────────────────── */
+
+@media (prefers-reduced-motion: no-preference) {
+  .rootFeed span,
+  .projectGroup {
+    animation: enterPanel 0.3s ease-out;
+  }
+  .liveMap .node-card.status-working .node-dot {
+    animation: agentSignal 1.6s ease infinite;
+  }
+}
+
+@keyframes agentSignal {
+  50% {
+    box-shadow: 0 0 16px 4px #51dcff88;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liveMap .node-card,
+  .liveMap .node-card *,
+  .projectGroup,
+  .rootFeed span,
+  .topology-wires *,
+  .studio dialog[open],
+  .studio * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .topology-wires .wire-flow,
+  .wire-packets {
+    display: none !important;
+  }
+}
